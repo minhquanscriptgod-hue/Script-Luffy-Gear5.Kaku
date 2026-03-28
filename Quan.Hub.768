@@ -1,0 +1,49 @@
+-- [[ LUFFY GOD - FAST LOADER v2.0 ]] --
+-- Cực kỳ tối ưu cho Delta / Ronix / Fluxus
+
+local startTick = tick() -- Bắt đầu đếm thời gian
+
+-- 1. Tối ưu hóa Services (Gọi 1 lần dùng mãi mãi)
+local GS = game.GetService
+local Players = GS(game, "Players")
+local HttpService = GS(game, "HttpService")
+local LP = Players.LocalPlayer
+
+-- 2. Chữ LUFFY (Giữ nguyên phong cách của bạn)
+print("------------------------------------------")
+print("██╗     ██╗   ██╗ ███████╗ ███████╗ ██╗   ██╗")
+print("██║     ██║   ██║ ██╔════╝ ██╔════╝ ╚██╗ ██╔╝")
+print("██║     ██║   ██║ █████╗   █████╗    ╚████╔╝ ")
+print("██║     ██║   ██║ ██╔══╝   ██╔══╝     ╚██╔╝  ")
+print("███████╗╚██████╔╝ ██║      ██║         ██║   ")
+print("╚══════╝ ╚═════╝  ╚═╝      ╚═╝         ╚═╝   ")
+print("------------------------------------------")
+
+-- 3. Hàm tải nhanh (Fast Fetch)
+local function QuickLoad(url)
+    local success, result = pcall(function()
+        return game:HttpGet(url)
+    end)
+    if success and result then
+        local func, err = loadstring(result)
+        if func then
+            task.spawn(func) -- Chạy script trong một luồng riêng để không làm treo game
+            return true
+        end
+    end
+    return false
+end
+
+-- 4. Thực thi nạp script
+local githubURL = "https://raw.githubusercontent.com/minhquanscriptgod-hue/Luffy-Script-God/main/luffy-hub.quan868"
+
+task.spawn(function()
+    print("[SYSTEM]: Đang giải mã dữ liệu Luffy...")
+    if QuickLoad(githubURL) then
+        local endTick = tick()
+        print(string.format("[SUCCESS]: Nạp thành công sau %.4f giây!", endTick - startTick))
+    else
+        warn("[ERROR]: Thất bại! Kiểm tra lại link GitHub.")
+    end
+end)
+print("------------------------------------------")
